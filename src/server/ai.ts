@@ -22,7 +22,7 @@ async function askGroq(system: string, turns: Turn[]): Promise<TutorReply> {
       model: process.env.TUTOR_MODEL || "openai/gpt-oss-120b",
       messages: [{ role: "system", content: system }, ...turns],
       max_completion_tokens: 4000,
-      reasoning_effort: "low",
+      reasoning_effort: "medium",
       response_format: { type: "json_schema", json_schema: { name: "tutor_reply", strict: true, schema: replySchema() } },
     });
     const choice = res.choices[0];

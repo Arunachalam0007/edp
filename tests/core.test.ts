@@ -4,6 +4,7 @@ import { ROLEPLAYS } from "@/content/roleplays";
 import { WORD_SETS } from "@/content/words";
 import { align, grade, shuffled, words } from "@/lib/text";
 import { replySchema, spoken } from "@/server/ai";
+import { tidy } from "@/lib/tutor";
 import { findSlips } from "@/lib/mistakes";
 import { addCard, badges, dueCards, EMPTY, GAPS, logDay, parseProgress, reviewCard, streak, type Progress } from "@/lib/progress";
 
@@ -75,6 +76,12 @@ describe("ai", () => {
     const schema = replySchema();
     expect(schema.type).toBe("object");
     check(schema);
+  });
+  it("keeps only real fixes to English", () => {
+    const c = (said: string, better: string) => ({ said, better, why: "w", why_ta: "w" });
+    const r = { reply: " Hi ", reply_ta: "வணக்கம்", corrections: [c("leave கேக்கணும்", "ask for leave"), c("I go", "i go"), c("I goed", "I went"), c("buyed", "bought"), c("foods", "food")] };
+    expect(tidy(r, "talk")).toMatchObject({ reply: "Hi", corrections: [{ said: "I goed" }, { said: "buyed" }] });
+    expect(tidy(r, "write").corrections).toEqual([]);
   });
   it("drops words invented for silence and keeps quiet speech", () => {
     expect(spoken([{ text: " Thank you.", no_speech_prob: 0.9, avg_logprob: -1.2 }, { text: " I am here.", no_speech_prob: 0.7, avg_logprob: -0.2 }])).toBe("I am here.");

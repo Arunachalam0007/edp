@@ -24,6 +24,13 @@ export function toTurns(messages: TutorRequest["messages"]) {
     turns: messages.slice(first).map((m) => ({ role: m.role, content: m.text })),
   };
 }
+const TAMIL = /[\u0B80-\u0BFF]/;
+/** Models sometimes "correct" Tamil input, change nothing, or list too much. Keep only useful fixes to English. */
+export function tidy(r: TutorReply, mode: TutorRequest["mode"]): TutorReply {
+  const same = (c: { said: string; better: string }) => c.said.trim().toLowerCase() === c.better.trim().toLowerCase();
+  const corrections = mode === "write" ? [] : r.corrections.filter((c) => c.said.trim() && !TAMIL.test(c.said) && !TAMIL.test(c.better) && !same(c)).slice(0, 2);
+  return { reply: r.reply.trim(), reply_ta: r.reply_ta.trim(), corrections };
+}
 export async function askTutor(req: TutorRequest): Promise<TutorReply> {
   const res = await fetch("/api/tutor", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(req) });
   if (!res.ok) throw new Error(res.status === 429 ? "busy" : "failed");
