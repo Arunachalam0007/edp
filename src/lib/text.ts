@@ -1,5 +1,6 @@
 const CONTRACTIONS: [RegExp, string][] = [
   [/\bwon't\b/g, "will not"], [/\bcan't\b/g, "can not"], [/\bcannot\b/g, "can not"], [/\bshan't\b/g, "shall not"],
+  [/\bif (\w+)'d\b/g, "if $1 had"], [/'d better\b/g, " had better"], [/'d\b/g, " would"],
   [/n't\b/g, " not"], [/\bi'm\b/g, "i am"], [/'re\b/g, " are"], [/'ve\b/g, " have"], [/'ll\b/g, " will"],
   [/\b(he|she|it|that|what|where|who|there|here)'s\b/g, "$1 is"], [/\blet's\b/g, "let us"],
 ];

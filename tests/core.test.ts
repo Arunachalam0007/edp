@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { LESSONS, LEVEL_CHECK } from "@/content/lessons";
+import { LESSONS, LEVEL_CHECK, LEVELS } from "@/content/lessons";
 import { ROLEPLAYS } from "@/content/roleplays";
 import { WORD_SETS } from "@/content/words";
 import { align, grade, shuffled, words } from "@/lib/text";
@@ -14,6 +14,9 @@ describe("grading", () => {
     expect(grade("He doesn’t eat meat", ["He does not eat meat."]).status).toBe("right");
     expect(grade("I wake up at 6 every day", ["I wake up at six every day."]).status).toBe("right");
     expect(grade("I can't go", ["I cannot go."]).status).toBe("right");
+  });
+  it("opens 'd as had or would", () => {
+    expect(grade("If I'd known, I'd have come", ["If I had known, I would have come."]).status).toBe("right");
   });
   it("marks the missing word and calls it close", () => {
     const r = grade("She from Madurai", ["She is from Madurai."]);
@@ -53,6 +56,12 @@ describe("content", () => {
     expect(new Set(ids).size).toBe(ids.length);
     const tamil = /[\u0B80-\u0BFF]/;
     for (const l of LESSONS) for (const s of [l.titleTa, l.explainTa, l.topic.ta, ...l.drills.map((d) => d.ta), ...l.questions.map((q) => q.ta)]) expect(s).toMatch(tamil);
+  });
+  it("fills every level, and the kolam has a dot for each lesson", () => {
+    expect(LEVELS.map((l) => LESSONS.filter((x) => x.level === l).length)).toEqual([4, 4, 4, 8]);
+    expect(LEVEL_CHECK.filter((c) => c.level === 4)).toHaveLength(2);
+    expect(ROLEPLAYS.filter((r) => r.advanced)).toHaveLength(4);
+    for (const r of ROLEPLAYS) expect(r.turns).toHaveLength(5);
   });
   it("tiles can always rebuild the answer but never start solved", () => {
     for (const d of [...LESSONS.flatMap((l) => l.drills), ...LEVEL_CHECK]) {

@@ -1,7 +1,7 @@
 export type Card = { id: string; ta: string; en: string[]; step: number; due: string; kind: "line" | "word" };
 export type Day = { seconds: number; done: number };
 export type Progress = {
-  name: string; lang: "en" | "ta"; level: 1 | 2 | 3 | null;
+  name: string; lang: "en" | "ta"; level: 1 | 2 | 3 | 4 | null;
   lessons: Record<string, string>; roleplays: Record<string, string>; sounds: Record<string, string>;
   cards: Record<string, Card>; cleared: number; days: Record<string, Day>;
 };

@@ -1,5 +1,5 @@
 export type Turn = { tutor: string; ta: string; hint: string; sample: string };
-export type RolePlay = { id: string; title: string; titleTa: string; you: string; youTa: string; partner: string; turns: Turn[] };
+export type RolePlay = { id: string; title: string; titleTa: string; you: string; youTa: string; partner: string; advanced?: boolean; turns: Turn[] };
 
 const t = (tutor: string, ta: string, hint: string, sample: string): Turn => ({ tutor, ta, hint, sample });
 
@@ -45,5 +45,33 @@ export const ROLEPLAYS: RolePlay[] = [
     t("Did you see any message on the screen?", "திரையில் ஏதாவது செய்தி வந்ததா?", "It said …", "Yes, it said that the card was blocked."),
     t("I can send you a new card in five days.", "ஐந்து நாட்களில் புதிய அட்டை அனுப்புகிறேன்.", "அதுவரை என்ன செய்வது என்று கேளுங்கள்", "How can I take out money until then?"),
     t("You can visit any branch with your passbook.", "பாஸ்புக்குடன் எந்தக் கிளைக்கும் செல்லலாம்.", "உறுதிப்படுத்தி நன்றி சொல்லுங்கள்", "All right. I will go to the branch tomorrow. Thank you."),
+  ] },
+  { id: "salary", advanced: true, title: "Negotiating your salary", titleTa: "சம்பளப் பேச்சுவார்த்தை", partner: "HR manager", you: "You have an offer, but it is lower than you hoped.", youTa: "வேலை கிடைத்துவிட்டது, ஆனால் சம்பளம் எதிர்பார்த்ததை விடக் குறைவு.", turns: [
+    t("We're delighted to offer you the role. Have you had a chance to look at the package?", "இந்த வேலையை உங்களுக்குத் தருவதில் மகிழ்ச்சி. சம்பள விவரங்களைப் பார்த்தீர்களா?", "நன்றி சொல்லி, பிறகு தயக்கத்தைச் சொல்லுங்கள்: I was hoping …", "Yes, thank you. I'm very keen to join, although I was hoping the base salary could be a little higher."),
+    t("I see. What figure did you have in mind?", "சரி. எவ்வளவு எதிர்பார்க்கிறீர்கள்?", "எண்ணும் காரணமும்: Based on …", "Based on my six years of experience and similar roles in the city, I was thinking of around twelve lakhs."),
+    t("That's above our range. What makes you worth the extra?", "அது எங்கள் வரம்பை விட அதிகம். கூடுதலாகத் தர என்ன காரணம்?", "ஒரு சாதனையை எண்ணுடன் சொல்லுங்கள்", "In my last job I cut delivery delays by a third, and I would bring the same approach here."),
+    t("I can't move much on salary, but we may have some flexibility elsewhere.", "சம்பளத்தை அதிகம் மாற்ற முடியாது, வேறு சலுகைகள் பற்றிப் பேசலாம்.", "Would it be possible to …?", "I understand. Would it be possible to review the salary after six months, and to work from home twice a week?"),
+    t("That sounds reasonable. Shall I put it in writing?", "நியாயமாக இருக்கிறது. எழுத்தில் தரட்டுமா?", "உறுதிப்படுத்தி, எப்போது பதில் சொல்வீர்கள் என்று சொல்லுங்கள்", "Yes, please. Once I have it in writing, I'll confirm within two days."),
+  ] },
+  { id: "client", advanced: true, title: "A client who is not convinced", titleTa: "சந்தேகப்படும் வாடிக்கையாளர்", partner: "Client", you: "You are presenting a new system, and the client has doubts.", youTa: "புதிய அமைப்பை விளக்குகிறீர்கள், வாடிக்கையாளருக்குச் சந்தேகம்.", turns: [
+    t("Your proposal looks fine, but why should we change a system that works?", "உங்கள் திட்டம் நன்றாக இருக்கிறது. வேலை செய்யும் அமைப்பை ஏன் மாற்ற வேண்டும்?", "முதலில் ஒப்புக்கொண்டு, பிறகு காரணம்: That's a fair point. …", "That's a fair point. It does work, but your team spends ten hours a week fixing errors that this would prevent."),
+    t("We tried something similar two years ago, and it was a disaster.", "இரண்டு ஆண்டுகளுக்கு முன் இதே போல் முயன்று தோற்றோம்.", "புரிதலைக் காட்டி, கேள்வி கேளுங்கள்", "That must have been frustrating. Could you tell me what went wrong, so that we don't repeat it?"),
+    t("Nobody was trained, and the staff simply refused to use it.", "யாருக்கும் பயிற்சி இல்லை, ஊழியர்கள் பயன்படுத்தவே மறுத்தார்கள்.", "உங்கள் திட்டம் எப்படி வேறுபட்டது?", "In that case, I suggest we start with one small team and train them before anything is switched over."),
+    t("And if it still doesn't work?", "அப்போதும் பலிக்காவிட்டால்?", "நேர்மையான பதில்: If it didn't …, we would …", "If it didn't work within three months, you could go back to the old system at no cost."),
+    t("All right. What do you need from us?", "சரி. எங்களிடமிருந்து என்ன வேண்டும்?", "ஒரே ஒரு தெளிவான வேண்டுகோள்", "All I need is one contact person and a list of the team's most common problems by Friday."),
+  ] },
+  { id: "debate", advanced: true, title: "Group discussion", titleTa: "குழு விவாதம்", partner: "Another candidate", you: "The topic: should companies track how staff use their time?", youTa: "தலைப்பு: ஊழியர்கள் நேரத்தை எப்படிச் செலவிடுகிறார்கள் என்று நிறுவனங்கள் கண்காணிக்கலாமா?", turns: [
+    t("I think tracking is necessary. Otherwise, people waste time.", "கண்காணிப்பு அவசியம். இல்லாவிட்டால் நேரத்தை வீணாக்குவார்கள்.", "I see your point, but …", "I see your point, but being watched all day can make people look busy rather than do good work."),
+    t("So how would you know who is working?", "அப்படியென்றால் யார் வேலை செய்கிறார்கள் என்று எப்படித் தெரியும்?", "வேறு வழியைச் சொல்லுங்கள்", "I would look at results. If the work is finished well and on time, the hours matter much less."),
+    t("Results are hard to measure in some jobs.", "சில வேலைகளில் முடிவை அளவிடுவது கடினம்.", "ஒரு பகுதியை ஒப்புக்கொள்ளுங்கள்: That's true. Even so, …", "That's true. Even so, a short weekly conversation would tell a manager more than a screen recording."),
+    t("Customers' data has to be protected, though. Isn't that a good reason?", "வாடிக்கையாளர் தகவலைப் பாதுகாக்க வேண்டுமே. அது நல்ல காரணம் இல்லையா?", "வேறுபடுத்திக் காட்டுங்கள்", "Protecting data is a good reason, but that means controlling access to files, not watching people."),
+    t("We have one minute left. Would you like to sum up?", "ஒரு நிமிடம் இருக்கிறது. சுருக்கமாகச் சொல்கிறீர்களா?", "இரு பக்கமும் சொல்லி முடியுங்கள்: To sum up, …", "To sum up, we agree that results and safety matter. Where we differ is whether constant tracking achieves either."),
+  ] },
+  { id: "complaint", advanced: true, title: "Taking a complaint further", titleTa: "புகாரை மேலிடத்துக்குக் கொண்டு செல்லுதல்", partner: "Customer service manager", you: "Your fridge has been repaired three times and has failed again.", youTa: "குளிர்சாதனப் பெட்டி மூன்று முறை சரிசெய்தும் மீண்டும் பழுது.", turns: [
+    t("I understand you asked to speak to a manager.", "மேலாளரிடம் பேச வேண்டும் என்று கேட்டீர்களாம்.", "நடந்ததைச் சுருக்கமாக: has been repaired …", "Yes, thank you. My fridge has been repaired three times since June, and it stopped again last night."),
+    t("I'm sorry about that. We can send a technician on Thursday.", "மன்னிக்கவும். வியாழக்கிழமை தொழில்நுட்பரை அனுப்பலாம்.", "மரியாதையாக மறுத்துவிடுங்கள்", "I appreciate the offer, but a fourth repair doesn't solve the problem. I'd like a replacement."),
+    t("Our policy is to repair, not replace.", "சரிசெய்வதுதான் எங்கள் விதி, மாற்றித் தருவதில்லை.", "அமைதியாக அழுத்தம் கொடுங்கள்", "I understand there is a policy, but surely it wasn't written for a fridge that has failed four times."),
+    t("I would need to get approval for that.", "அதற்கு நான் அனுமதி பெற வேண்டும்.", "நாளும் பெயரும் கேளுங்கள்", "That's fine. When can I expect an answer, and whom should I contact if I don't hear from you?"),
+    t("You'll hear from me by Wednesday evening.", "புதன் மாலைக்குள் சொல்கிறேன்.", "எழுத்தில் கேட்டு, நன்றி சொல்லுங்கள்", "Thank you. Could you confirm that by email, so that we both have a record of it?"),
   ] },
 ];

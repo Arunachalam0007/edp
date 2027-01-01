@@ -6,12 +6,13 @@ import { useProgress } from "@/lib/store";
 import { grade, shuffled, type Score } from "@/lib/text";
 
 /** Tamil line in, English out. tiles = put the words in order; otherwise say or type it. */
-export function Drill({ ta, en, tiles = false, saved = true, onDone }: { ta: string; en: string[]; tiles?: boolean; /** Missed lines go to review. */ saved?: boolean; onDone: (right: boolean) => void }) {
+export function Drill({ ta, en, cue, tiles = false, saved = true, onDone }: { ta: string; en: string[]; cue?: string; tiles?: boolean; /** Missed lines go to review. */ saved?: boolean; onDone: (right: boolean) => void }) {
   const { t } = useProgress();
   const [score, setScore] = useState<Score | null>(null);
+  const [tried, setTried] = useState(false);
   const [picked, setPicked] = useState<number[]>([]);
   const bank = shuffled(en[0]);
-  const check = (said: string) => setScore(grade(said, en));
+  const check = (said: string) => { setTried(true); setScore(grade(said, en)); };
   return (
     <section className="card">
       <p className="kicker">{tiles ? t("Put the words in order", "சொற்களை வரிசைப்படுத்துங்கள்") : t("Say this in English", "இதை ஆங்கிலத்தில் சொல்லுங்கள்")}</p>
@@ -25,6 +26,7 @@ export function Drill({ ta, en, tiles = false, saved = true, onDone }: { ta: str
         </div>
         <button className="main" disabled={picked.length !== bank.length} onClick={() => check(picked.map((i) => bank[i]).join(" "))}>{t("Check", "சரிபார்")}</button>
       </>}
+      {!score && cue && <p className="muted">{t("Try using", "பயன்படுத்திப் பாருங்கள்")}: <span lang="en">{cue}</span></p>}
       {!score && !tiles && <>
         <Answer label={t("Your answer", "உங்கள் பதில்")} button={t("Check", "சரிபார்")} onSend={check} />
         <button className="quiet" onClick={() => setScore(grade("", en))}>{t("Show me the answer", "விடையைக் காட்டு")}</button>
@@ -36,7 +38,8 @@ export function Drill({ ta, en, tiles = false, saved = true, onDone }: { ta: str
           <p className="model" lang="en">{score.status === "wrong" ? en[0] : score.best}</p>
           {saved && score.status !== "right" && <p className="muted">{t("This line will come back in your review tomorrow.", "இந்த வரி நாளை மறுபயிற்சியில் வரும்.")}</p>}
           <div className="row"><Hear text={score.status === "wrong" ? en[0] : score.best} />
-            <button className="main" autoFocus onClick={() => onDone(score.status === "right")}>{t("Continue", "தொடர்க")}</button></div>
+            <button className="main" autoFocus onClick={() => onDone(score.status === "right")}>{t("Continue", "தொடர்க")}</button>
+            {tried && !tiles && score.status !== "right" && <button className="quiet" onClick={() => onDone(true)}>{t("My answer means the same", "என் பதிலும் அதே பொருள்தான்")}</button>}</div>
         </div>
       )}
     </section>

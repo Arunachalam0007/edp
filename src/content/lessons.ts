@@ -1,6 +1,9 @@
-export type Level = 1 | 2 | 3;
+import { ADVANCED, ADVANCED_CHECK } from "./advanced";
+
+export type Level = 1 | 2 | 3 | 4;
+export const LEVELS: Level[] = [1, 2, 3, 4];
 /** ta = the Tamil line, en = accepted English answers, the first is the one shown. */
-export type Drill = { ta: string; en: string[] };
+export type Drill = { ta: string; en: string[]; cue?: string };
 export type Question = { en: string; ta: string; starter: string; sample: string };
 export type Lesson = {
   id: string;
@@ -296,12 +299,14 @@ export const LESSONS: Lesson[] = [
     ],
     topic: { en: "A cousin is starting their first job next week. Give advice.", ta: "உறவினர் அடுத்த வாரம் முதல் வேலையில் சேர்கிறார். ஆலோசனை சொல்லுங்கள்.", points: ["What they should wear", "What they have to bring", "What they don't have to worry about"] },
   },
+  ...ADVANCED,
 ];
 
 export const LEVEL_NAMES: Record<Level, { en: string; ta: string }> = {
   1: { en: "First words", ta: "முதல் படி" },
   2: { en: "Everyday talk", ta: "அன்றாடப் பேச்சு" },
   3: { en: "Confident talk", ta: "தன்னம்பிக்கைப் பேச்சு" },
+  4: { en: "Advanced", ta: "மேம்பட்ட நிலை" },
 };
 
 /** Two checks per level. The start level is the first one the learner does not clear. */
@@ -312,4 +317,5 @@ export const LEVEL_CHECK: (Drill & { level: Level })[] = [
   { level: 2, ...d("நான் இங்கே மூன்று வருடங்களாக வசிக்கிறேன்.", "I have lived here for three years.", "I have been living here for three years.") },
   { level: 3, ...d("நேரம் கிடைத்தால் உங்களுக்கு உதவுகிறேன்.", "If I get time, I will help you.", "If I have time, I will help you.", "I will help you if I get time.", "I will help you if I have time.") },
   { level: 3, ...d("நீங்கள் காத்திருக்கத் தேவையில்லை.", "You do not have to wait.", "You do not need to wait.") },
+  ...ADVANCED_CHECK.map((c) => ({ level: 4 as const, ...c })),
 ];

@@ -4,11 +4,12 @@ A spoken English web app for Tamil speakers, in Tamil and English. Everything is
 
 ## What is in it
 
-- A level check, then 12 lessons: notice a pattern, build sentences, answer questions, speak freely
+- Four levels, from First words to Advanced. Take the level check or choose one; nothing is locked
+- 20 lessons: notice a pattern, build sentences, answer questions, speak freely
 - Review of missed lines after 1, 3, 7, 16 and 35 days
-- 6 role-plays, 6 sound sets, 48 words
+- 10 role-plays, 7 sound sets, 72 words and phrases, including advanced ones
 - An AI tutor for free talk, doubts, live role-plays, speaking feedback and writing help
-- Streaks, badges, a weekly report and a printable certificate
+- Streaks, badges, a weekly report and a printable certificate for each level
 
 ## Run it
 

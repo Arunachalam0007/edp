@@ -1,7 +1,8 @@
 "use client";
 import Link from "next/link";
 import { Kolam } from "@/components/Kolam";
-import { LESSONS, LEVEL_NAMES, type Level } from "@/content/lessons";
+import { LevelPicker } from "@/components/LevelPicker";
+import { LESSONS, LEVEL_NAMES, LEVELS } from "@/content/lessons";
 import { dueCards, streak } from "@/lib/progress";
 import { today, useProgress } from "@/lib/store";
 
@@ -21,7 +22,7 @@ export default function Home() {
       <div className="stack">
         {!p.level ? <>
           <h1>{t("You know more English than you speak. Let's use it.", "உங்களுக்கு ஆங்கிலம் தெரியும். இனி பேசலாம்.")}</h1>
-          <p className="muted">{t("Six short sentences will find your starting point. Everything here is free and open.", "ஆறு சிறிய வாக்கியங்கள் உங்கள் தொடக்கத்தைக் காட்டும். இங்கே எல்லாமே இலவசம்.")}</p>
+          <p className="muted">{t("A few short sentences will find your starting point. Everything here is free and open.", "சில சிறிய வாக்கியங்கள் உங்கள் தொடக்கத்தைக் காட்டும். இங்கே எல்லாமே இலவசம்.")}</p>
           <Link className="main" href="/start">{t("Find my starting point", "என் தொடக்கத்தைக் கண்டுபிடி")}</Link>
         </> : lesson ? <>
           <p className="muted">{p.name ? t(`Hello ${p.name}, here is your next lesson`, `வணக்கம் ${p.name}, உங்கள் அடுத்த பாடம்`) : t("Your next lesson", "உங்கள் அடுத்த பாடம்")}</p>
@@ -37,7 +38,8 @@ export default function Home() {
       <Kolam done={done} next={next} label={t(`Kolam with ${count} of ${LESSONS.length} loops drawn, one for each finished lesson`, `${LESSONS.length}-இல் ${count} வளைவுகள் வரைந்த கோலம்`)} />
     </section>
     {due > 0 && <section className="level"><Link className="item" href="/review"><h2>{t(`${due} to review today`, `இன்று ${due} மறுபயிற்சி`)}</h2><p className="muted">{t("Lines you missed before, back at the right time.", "முன்பு தவறவிட்ட வரிகள், சரியான நேரத்தில் மீண்டும்.")}</p></Link></section>}
-    {([1, 2, 3] as Level[]).map((lv) => (
+    <section className="level"><h2>{t("Your level", "உங்கள் நிலை")}</h2><LevelPicker /></section>
+    {[...LEVELS].sort((a, b) => Number(b === p.level) - Number(a === p.level)).map((lv) => (
       <section className="level" key={lv}>
         <h2>{t(LEVEL_NAMES[lv].en, LEVEL_NAMES[lv].ta)}</h2>
         <ul className="list">{LESSONS.filter((l) => l.level === lv).map((l) => (

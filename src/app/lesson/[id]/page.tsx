@@ -40,7 +40,7 @@ function Run({ lesson }: { lesson: Lesson }) {
         {lesson.examples.map((e) => <div key={e.en}><p className="model" lang="en">{e.en}</p><p className="muted" lang="ta">{e.ta}</p><Hear text={e.en} /></div>)}
         <button className="main" onClick={next}>{t("Try it", "முயன்று பாருங்கள்")}</button>
       </section>}
-      {step > 0 && step < talkAt && <Drill key={step} {...lesson.drills[step - 1]} tiles={step <= 2}
+      {step > 0 && step < talkAt && <Drill key={step} {...lesson.drills[step - 1]} tiles={step <= (lesson.level === 4 ? 1 : 2)}
         onDone={(ok) => { if (!ok) { const d = lesson.drills[step - 1]; update((p) => addCard(p, { id: `${lesson.id}-${step}`, ta: d.ta, en: d.en, kind: "line" }, today())); } next(); }} />}
       {step >= talkAt && step < topicAt && <Ask key={step} q={lesson.questions[step - talkAt]} onDone={next} />}
       {step === topicAt && <Topic lesson={lesson} onDone={finish} />}
