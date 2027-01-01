@@ -3,6 +3,7 @@ import { LESSONS, LEVEL_CHECK } from "@/content/lessons";
 import { ROLEPLAYS } from "@/content/roleplays";
 import { WORD_SETS } from "@/content/words";
 import { align, grade, shuffled, words } from "@/lib/text";
+import { replySchema, spoken } from "@/server/ai";
 import { findSlips } from "@/lib/mistakes";
 import { addCard, badges, dueCards, EMPTY, GAPS, logDay, parseProgress, reviewCard, streak, type Progress } from "@/lib/progress";
 
@@ -58,6 +59,25 @@ describe("content", () => {
       expect([...tiles].sort()).toEqual(d.en[0].replace(/[.?!,]/g, "").split(" ").sort());
       expect(grade(tiles.join(" "), [d.en[0]]).status).not.toBe("right");
     }
+  });
+});
+
+describe("ai", () => {
+  it("sends a schema that strict mode accepts", () => {
+    const check = (n: any) => {
+      if (n?.type === "object") {
+        expect(n.additionalProperties).toBe(false);
+        expect([...n.required].sort()).toEqual(Object.keys(n.properties).sort());
+        Object.values(n.properties).forEach(check);
+      }
+      if (n?.items) check(n.items);
+    };
+    const schema = replySchema();
+    expect(schema.type).toBe("object");
+    check(schema);
+  });
+  it("drops words invented for silence and keeps quiet speech", () => {
+    expect(spoken([{ text: " Thank you.", no_speech_prob: 0.9, avg_logprob: -1.2 }, { text: " I am here.", no_speech_prob: 0.7, avg_logprob: -0.2 }])).toBe("I am here.");
   });
 });
 

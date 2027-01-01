@@ -23,16 +23,19 @@ Open http://localhost:3000. Chrome, Edge and Safari can listen to speech. In oth
 
 ## Switch on the AI tutor (optional)
 
-Everything except the AI tutor and writing help works without this.
+Everything except the AI tutor and writing help works without this. Copy `.env.example` to `.env.local` and fill in one key, then restart:
 
-For your own machine: `ant auth login` and start with `ANTHROPIC_PROFILE=default npm run dev` (ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart), or copy `.env.example` to `.env.local` and set `ANTHROPIC_API_KEY`. On a host, set `ANTHROPIC_API_KEY` as a secret.
+- `GROQ_API_KEY`: tutor, writing help, and voice recognition that accepts Tamil mixed with English. Models: `openai/gpt-oss-120b` and `whisper-large-v3`.
+- `ANTHROPIC_API_KEY`: tutor and writing help with Claude Opus 5.6, which needs 30-day data retention. On your own machine you can use `ant auth login` and `ANTHROPIC_PROFILE=default` instead (ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart).
 
-Tutor messages are sent to Anthropic and billed to that account. The default model, Claude Opus 5.6, needs 30-day data retention; set `TUTOR_MODEL` to use another. Learners don't sign in, so before you share a public link, set a spending limit on the key and a rate limit at your host. The built-in limit of 20 messages a minute per address covers one server process only.
+`.env.local` is ignored by git. Never commit a key. What learners write, and with Groq what they say, is sent to that provider and counts against that account.
+
+Learners don't sign in, so on your own computer start with `npm run start -- -H 127.0.0.1` to keep others on the network from using your key. Before you share a public link, set a spending limit on the key and a rate limit at your host. The built-in limits cover one server process only.
 
 ## Good to know
 
 - Progress is stored in the learner's browser. Clearing browser data erases it, and it does not move between devices.
-- The browser may send microphone audio to its own speech service.
+- Microphone audio goes to Groq when its key is set. Otherwise the browser may send it to its own speech service.
 - Sound practice shows which words speech recognition understood. It does not measure pronunciation exactly.
 - The Tamil text should be read by a native speaker before a public launch.
 

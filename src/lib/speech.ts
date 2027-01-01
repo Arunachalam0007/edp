@@ -45,6 +45,57 @@ export function useMic(onText: (text: string, final: boolean) => void) {
   return { supported, listening, error, start, stop };
 }
 
+/** Records a short clip and lets the server write it down. Understands Tamil, English and a mix. */
+export function useRecorder(onText: (text: string) => void) {
+  const supported = useSyncExternalStore(() => () => {}, () => typeof MediaRecorder !== "undefined" && !!navigator.mediaDevices, () => false);
+  const [listening, setListening] = useState(false);
+  const [working, setWorking] = useState(false);
+  const [error, setError] = useState<MicError>(null);
+  const rec = useRef<MediaRecorder | null>(null);
+  const starting = useRef(false);
+  const gone = useRef(false);
+  const cb = useRef(onText);
+  useEffect(() => { cb.current = onText; });
+  useEffect(() => { gone.current = false; return () => { gone.current = true; if (rec.current?.state === "recording") rec.current.stop(); }; }, []);
+
+  const start = useCallback(async (lang?: "en" | "ta") => {
+    if (starting.current || rec.current?.state === "recording") return;
+    starting.current = true;
+    setError(null);
+    window.speechSynthesis?.cancel();
+    let stream: MediaStream;
+    try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+    catch (e) { setError((e as Error).name === "NotAllowedError" ? "blocked" : "failed"); return; }
+    finally { starting.current = false; }
+    const off = () => stream.getTracks().forEach((x) => x.stop());
+    if (gone.current) return off();
+    const type = ["audio/webm;codecs=opus", "audio/mp4", "audio/ogg;codecs=opus"].find((x) => MediaRecorder.isTypeSupported(x));
+    const r = new MediaRecorder(stream, { ...(type ? { mimeType: type } : {}), audioBitsPerSecond: 32_000 });
+    rec.current = r;
+    const parts: Blob[] = [];
+    const limit = setTimeout(() => { if (r.state === "recording") r.stop(); }, 60_000);
+    r.ondataavailable = (e) => { if (e.data.size) parts.push(e.data); };
+    r.onstop = async () => {
+      clearTimeout(limit); off();
+      if (gone.current) return;
+      setListening(false); setWorking(true);
+      try {
+        const form = new FormData();
+        form.append("audio", new Blob(parts, { type: r.mimeType.split(";")[0] || "audio/webm" }), "speech");
+        if (lang) form.append("lang", lang);
+        const res = await fetch("/api/listen", { method: "POST", body: form });
+        if (!res.ok) throw new Error();
+        const { text } = await res.json();
+        if (gone.current) return;
+        if (text) cb.current(text); else setError("silent");
+      } catch { if (!gone.current) setError("failed"); } finally { if (!gone.current) setWorking(false); }
+    };
+    r.start(); setListening(true);
+  }, []);
+  const stop = useCallback(() => { if (rec.current?.state === "recording") rec.current.stop(); }, []);
+  return { supported, listening, working, error, start, stop };
+}
+
 export function speak(text: string, lang: "en-IN" | "ta-IN" = "en-IN", rate = 0.92) {
   const s = window.speechSynthesis;
   if (!s) return;

@@ -20,7 +20,7 @@ export default function Start() {
       <h1>{t("Find your starting point", "உங்கள் தொடக்கத்தைக் கண்டுபிடிக்கலாம்")}</h1>
       <p>{t("You will see six Tamil sentences. Say each one in English. If you don't know, show the answer and move on.", "ஆறு தமிழ் வாக்கியங்கள் வரும். ஒவ்வொன்றையும் ஆங்கிலத்தில் சொல்லுங்கள். தெரியாவிட்டால் விடையைப் பார்த்துத் தொடரலாம்.")}</p>
       <div className="field"><label htmlFor="name">{t("Your name (optional)", "உங்கள் பெயர் (விருப்பம்)")}</label><input id="name" type="text" maxLength={40} autoComplete="given-name" value={name} onChange={(e) => setName(e.target.value)} /></div>
-      <p className="muted">{t("Your name and progress stay in this browser. If you use the microphone, your browser may send the sound to its own speech service.", "உங்கள் பெயரும் முன்னேற்றமும் இந்த உலாவியிலேயே இருக்கும். மைக்கைப் பயன்படுத்தினால், உலாவி ஒலியைத் தன் பேச்சுச் சேவைக்கு அனுப்பலாம்.")}</p>
+      <p className="muted">{t("Your name and progress stay in this browser. If you use the microphone, the sound is sent to a speech service to be turned into text.", "உங்கள் பெயரும் முன்னேற்றமும் இந்த உலாவியிலேயே இருக்கும். மைக்கைப் பயன்படுத்தினால், உங்கள் குரலை எழுத்தாக மாற்ற அது ஒரு பேச்சுச் சேவைக்கு அனுப்பப்படும்.")}</p>
       <div className="row"><button className="main">{t("Begin", "தொடங்கு")}</button></div>
     </form>
   );

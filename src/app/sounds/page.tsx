@@ -15,7 +15,7 @@ export default function Sounds() {
     <div className="row" role="group" aria-label={t("Sounds", "ஒலிகள்")}>{SOUND_SETS.map((s) => <button key={s.id} className={s.id === id ? "main" : "quiet"} aria-pressed={s.id === id} onClick={() => setId(s.id)}>{s.title}</button>)}</div>
     <section className="card"><p>{t(set.tip, set.tipTa)}</p>{set.pairs.map(([a, b]) => <div className="pair" key={a}><span className="model" lang="en">{a} · {b}</span><Hear text={`${a}. ${b}.`} slow /></div>)}</section>
     {set.lines.map((line) => <Line key={line} line={line} onDone={() => { update((p) => ({ ...p, sounds: { ...p.sounds, [set.id]: today() } })); finishOne(); }} />)}
-    <p className="muted">{t("This shows which words your browser's speech recognition understood. It is a useful clue, not an exact pronunciation score.", "உங்கள் உலாவியின் பேச்சு அறிதலுக்குப் புரிந்த சொற்களை இது காட்டுகிறது. இது ஒரு குறிப்பு, துல்லியமான மதிப்பெண் அல்ல.")}</p></div>;
+    <p className="muted">{t("This shows which words the speech recognition understood. It is a useful clue, not an exact pronunciation score.", "பேச்சு அறிதலுக்குப் புரிந்த சொற்களை இது காட்டுகிறது. இது ஒரு குறிப்பு, துல்லியமான மதிப்பெண் அல்ல.")}</p></div>;
 }
 function Line({ line, onDone }: { line: string; onDone: () => void }) {
   const { t } = useProgress();
