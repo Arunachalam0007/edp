@@ -22,15 +22,15 @@ export const ROLEPLAYS: RolePlay[] = [
     t("Hello. How can I help you?", "வணக்கம். என்ன உதவி வேண்டும்?", "I bought … but …", "I bought this shirt yesterday, but it is too small."),
     t("I see. Do you have the bill?", "சரி. ரசீது இருக்கிறதா?", "Yes, here it is.", "Yes, here it is."),
     t("Would you like a bigger size or a different colour?", "பெரிய அளவா, வேறு நிறமா?", "Could I have …?", "Could I have a bigger size in the same colour, please?"),
-    t("Sorry, we only have that size in blue.", "மன்னிக்கவும், அந்த அளவு நீலத்தில் மட்டும்தான்.", "முடிவு சொல்லுங்கள்", "That is fine. May I try it on first?"),
+    t("Sorry, we only have that size in blue.", "மன்னிக்கவும், அந்த அளவு நீலத்தில் மட்டும்தான்.", "உங்கள் முடிவைச் சொல்லுங்கள்", "That is fine. May I try it on first?"),
     t("Of course. The trial room is on the left.", "நிச்சயமாக. உடை மாற்றும் அறை இடது பக்கம்.", "நன்றி சொல்லுங்கள்", "Thank you. I will be back in a minute."),
   ] },
   { id: "travel", title: "Lost on the way", titleTa: "வழி தெரியவில்லை", partner: "Passer-by", you: "You are in a new city, looking for the museum.", youTa: "புதிய ஊரில் அருங்காட்சியகத்தைத் தேடுகிறீர்கள்.", turns: [
-    t("You look lost. Are you all right?", "வழி தெரியாமல் நிற்பது போல் இருக்கிறது. பரவாயில்லையா?", "I am looking for …", "I am looking for the city museum. Do you know where it is?"),
+    t("You look lost. Are you all right?", "வழி தெரியாமல் நிற்பது போல் இருக்கிறது. உதவி வேண்டுமா?", "I am looking for …", "I am looking for the city museum. Do you know where it is?"),
     t("Yes, it is about two kilometres from here.", "ஆம், இங்கிருந்து இரண்டு கிலோமீட்டர்.", "நடக்கலாமா, பேருந்தா என்று கேளுங்கள்", "Should I walk or take a bus?"),
     t("The bus is easier. Take number twelve from that stop.", "பேருந்து எளிது. அந்த நிறுத்தத்தில் 12-ம் எண்.", "எங்கே இறங்க வேண்டும்?", "Where should I get off?"),
     t("Get off at the library and turn right.", "நூலகத்தில் இறங்கி வலது பக்கம் திரும்புங்கள்.", "உறுதிப்படுத்திக்கொள்ளுங்கள்", "So I get off at the library and then turn right?"),
-    t("Exactly. Enjoy your visit!", "சரியாகச் சொன்னீர்கள். மகிழ்ச்சியாகப் பாருங்கள்!", "நன்றி சொல்லுங்கள்", "Thank you so much for your help."),
+    t("Exactly. Enjoy your visit!", "சரியாகச் சொன்னீர்கள். மகிழ்ச்சியாகச் சுற்றிப் பாருங்கள்!", "நன்றி சொல்லுங்கள்", "Thank you so much for your help."),
   ] },
   { id: "office", title: "Asking for more time", titleTa: "கூடுதல் நேரம் கேட்டல்", partner: "Manager", you: "Your report is due today, but it is not ready.", youTa: "இன்று தர வேண்டிய அறிக்கை தயாராகவில்லை.", turns: [
     t("Hi. Is the report ready?", "அறிக்கை தயாரா?", "நேர்மையாகச் சொல்லுங்கள்", "Not yet. I have finished half of it."),

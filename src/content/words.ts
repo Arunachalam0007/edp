@@ -19,7 +19,7 @@ export const WORD_SETS: WordSet[] = [
     w("nervous", "பதற்றமான", "I feel nervous before exams."), w("proud", "பெருமையான", "I am proud of my daughter."),
     w("bored", "சலிப்படைந்த", "The children are bored."), w("confident", "தன்னம்பிக்கையுள்ள", "I feel confident today."),
     w("disappointed", "ஏமாற்றமடைந்த", "He was disappointed with the result."), w("grateful", "நன்றியுள்ள", "I am grateful for your help."),
-    w("worried", "கவலையான", "Are you worried about something?"), w("relaxed", "இளைப்பாறிய", "I feel relaxed near the sea."),
+    w("worried", "கவலையான", "Are you worried about something?"), w("relaxed", "நிதானமான", "I feel relaxed near the sea."),
   ] },
   { id: "health", title: "Health", titleTa: "உடல்நலம்", words: [
     w("fever", "காய்ச்சல்", "He has a high fever."), w("cough", "இருமல்", "This cough will not stop."),

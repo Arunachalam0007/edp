@@ -172,7 +172,7 @@ export const LESSONS: Lesson[] = [
       d("நான் இங்கே உட்காரலாமா?", "May I sit here?", "Can I sit here?", "Could I sit here?"),
       d("கதவை மூட முடியுமா?", "Could you close the door?", "Could you close the door, please?", "Can you close the door?"),
       d("உங்கள் பேனாவை நான் பயன்படுத்தலாமா?", "May I use your pen?", "Can I use your pen?", "Could I use your pen?"),
-      d("எனக்கு ஒரு கண்ணாடித் தம்ளர் தண்ணீர் கிடைக்குமா?", "Could I have a glass of water?", "May I have a glass of water?", "Can I have a glass of water?"),
+      d("எனக்கு ஒரு டம்ளர் தண்ணீர் கிடைக்குமா?", "Could I have a glass of water?", "May I have a glass of water?", "Can I have a glass of water?"),
       d("நாளை விடுப்பு எடுக்கலாமா?", "May I take leave tomorrow?", "Can I take leave tomorrow?", "May I take tomorrow off?"),
     ],
     questions: [
@@ -210,7 +210,7 @@ export const LESSONS: Lesson[] = [
     explain: "Add -er to short words and put more before long ones. Never use both: say better, not more better.",
     explainTa: "சிறிய சொல்லுக்கு -er, நீண்ட சொல்லுக்கு முன்னால் more. இரண்டையும் சேர்க்காதீர்கள்: better போதும், more better தவறு.",
     examples: [
-      { en: "The bus is cheaper than the train.", ta: "ரயிலை விடப் பேருந்து மலிவானது." },
+      { en: "The bus is cheaper than the train.", ta: "ரயிலை விடப் பேருந்துக் கட்டணம் குறைவு." },
       { en: "This phone is more useful.", ta: "இந்தத் தொலைபேசி அதிகப் பயனுள்ளது." },
     ],
     drills: [

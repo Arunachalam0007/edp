@@ -30,7 +30,7 @@ function Run({ lesson }: { lesson: Lesson }) {
   const next = () => { setStep((s) => s + 1); window.scrollTo({ top: 0 }); };
   const finish = () => { update((p) => ({ ...p, lessons: { ...p.lessons, [lesson.id]: today() } })); finishOne(); next(); };
   const phase = step === 0 ? 0 : step < talkAt ? 1 : step < topicAt ? 2 : 3;
-  const names = [t("Notice the pattern", "அமைப்பைக் கவனியுங்கள்"), t("Build sentences", "வாக்கியம் அமையுங்கள்"), t("Answer questions", "கேள்விக்குப் பதில்"), t("Speak freely", "தாராளமாகப் பேசுங்கள்")];
+  const names = [t("Notice the pattern", "அமைப்பைக் கவனியுங்கள்"), t("Build sentences", "வாக்கியம் அமைத்துப் பாருங்கள்"), t("Answer questions", "கேள்விக்குப் பதில்"), t("Speak freely", "தாராளமாகப் பேசுங்கள்")];
   return (
     <div className="narrow">
       <div><p className="kicker">{step < endAt ? names[phase] : t("Lesson finished", "பாடம் முடிந்தது")}</p><h1>{t(lesson.title, lesson.titleTa)}</h1></div>

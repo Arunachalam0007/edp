@@ -36,7 +36,7 @@ export default function Home() {
       </div>
       <Kolam done={done} next={next} label={t(`Kolam with ${count} of ${LESSONS.length} loops drawn, one for each finished lesson`, `${LESSONS.length}-இல் ${count} வளைவுகள் வரைந்த கோலம்`)} />
     </section>
-    {due > 0 && <section className="level"><Link className="item" href="/review"><h2>{t(`${due} to review today`, `இன்று ${due} மறுபயிற்சி`)}</h2><p className="muted">{t("Lines you missed before, back at the right time.", "முன்பு தவறிய வரிகள், சரியான நேரத்தில் மீண்டும்.")}</p></Link></section>}
+    {due > 0 && <section className="level"><Link className="item" href="/review"><h2>{t(`${due} to review today`, `இன்று ${due} மறுபயிற்சி`)}</h2><p className="muted">{t("Lines you missed before, back at the right time.", "முன்பு தவறவிட்ட வரிகள், சரியான நேரத்தில் மீண்டும்.")}</p></Link></section>}
     {([1, 2, 3] as Level[]).map((lv) => (
       <section className="level" key={lv}>
         <h2>{t(LEVEL_NAMES[lv].en, LEVEL_NAMES[lv].ta)}</h2>
